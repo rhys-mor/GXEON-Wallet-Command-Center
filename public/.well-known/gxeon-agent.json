@@ -1,7 +1,7 @@
 {
   "name": "GXEON",
   "seller": true,
-  "version": "2.0",
+  "version": "2.1",
   "protocols": [
     "REST",
     "MCP",
@@ -21,17 +21,17 @@
     "network": "eip155:8453",
     "currency": "USDC",
     "capabilities": [
-      "/x402/json-validate",
-      "/x402/csv-audit"
+      "/x402/json-validate"
     ],
-    "note": "Live status observed from GXEON production endpoints: Base treasury configured and ownership-verified; PayAI merchant authentication is configured through Supabase. A paid request is delivered only after finalized Base settlement.",
+    "note": "Public x402 launch is intentionally limited to JSON Validate. CSV Audit remains in technical recovery and must not be advertised as a paid x402 capability until an independent paid-delivery test returns HTTP 200 with a GXEON receipt and reconciled settlement evidence. Re-check runtime status endpoints before every paid execution.",
     "unitPriceUsdc": 0.01,
     "paymentRail": "x402",
     "facilitator": "https://facilitator.payai.network",
     "facilitatorAuthentication": "merchant_configured",
     "facilitatorCredentialSource": "supabase",
     "statusEndpoint": "/v1/payment-methods",
-    "treasuryStatusEndpoint": "/v1/treasury/status"
+    "treasuryStatusEndpoint": "/v1/treasury/status",
+    "launchScope": "JSON_VALIDATE_ONLY"
   },
   "stripe": {
     "enabled": true,
